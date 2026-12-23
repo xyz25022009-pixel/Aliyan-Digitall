@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: aliyan-portal
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /index.php
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: SETUP_KEY
+        sync: false
+      - key: SITE_NAME
+        value: Aliyan Online Service Portal
+      - key: KENDRA_ID
+        sync: false
+      - key: CONTACT
+        sync: false
+    disk:
+      name: aliyan-portal-data
+      mountPath: /var/data
+      sizeGB: 1
