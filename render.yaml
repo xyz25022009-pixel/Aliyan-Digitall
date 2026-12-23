@@ -2,7 +2,7 @@ services:
   - type: web
     name: aliyan-portal
     runtime: docker
-    plan: starter
+    plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /index.php
     envVars:
@@ -16,7 +16,3 @@ services:
         sync: false
       - key: CONTACT
         sync: false
-    disk:
-      name: aliyan-portal-data
-      mountPath: /var/data
-      sizeGB: 1
